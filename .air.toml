@@ -1,0 +1,44 @@
+# Config file for air - Live reload for Go apps
+# https://github.com/air-verse/air
+
+root = "."
+tmp_dir = "tmp"
+
+[build]
+  # Binary output
+  bin = "./tmp/main"
+  # Build command
+  cmd = "go build -o ./tmp/main ./cmd/main.go"
+  # Watch these directories
+  include_dir = ["cmd", "config", "internal", "pkg"]
+  # Watch these file extensions
+  include_ext = ["go", "tpl", "tmpl", "html", "sql"]
+  # Exclude directories
+  exclude_dir = ["tmp", "vendor", "build", "node_modules"]
+  # Exclude files
+  exclude_file = []
+  # Exclude regex
+  exclude_regex = ["_test.go"]
+  # Exclude unchanged files
+  exclude_unchanged = true
+  # Follow symlinks
+  follow_symlink = true
+  # Delay after file change
+  delay = 1000 # ms
+
+[log]
+  # Show log time
+  time = false
+  # Only show main log
+  main_only = false
+
+[color]
+  # Custom colors
+  main = "magenta"
+  watcher = "cyan"
+  build = "yellow"
+  runner = "green"
+
+[misc]
+  # Delete tmp dir on exit
+  clean_on_exit = true
